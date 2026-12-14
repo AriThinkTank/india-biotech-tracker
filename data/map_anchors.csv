@@ -1,0 +1,13 @@
+name,operator,domain,state,city,lat,lon,source_url
+"Serum Institute of India, Pune",Serum Institute of India,Vaccines,Maharashtra,Pune,18.5,73.93,https://www.seruminstitute.com
+"Bharat Biotech, Genome Valley",Bharat Biotech,Vaccines,Telangana,Hyderabad,17.53,78.58,https://www.bharatbiotech.com
+"Biological E, Hyderabad",Biological E,Vaccines,Telangana,Hyderabad,17.45,78.5,https://www.biologicale.com
+"Indian Immunologicals, Hyderabad",Indian Immunologicals,Vaccines,Telangana,Hyderabad,17.4,78.36,https://www.indimmune.com
+"Panacea Biotec, Baddi",Panacea Biotec,Vaccines,Himachal Pradesh,Solan,30.96,76.79,https://www.panacea-biotec.com
+"Biocon Biologics, Bengaluru",Biocon,Biosimilars and biologics,Karnataka,Bengaluru,12.82,77.69,https://www.biocon.com
+"Syngene, Bengaluru",Syngene International,"CRO, CDMO and services",Karnataka,Bengaluru,12.85,77.66,https://www.syngeneintl.com
+"Intas biosimilars, Ahmedabad",Intas Pharmaceuticals,Biosimilars and biologics,Gujarat,Ahmedabad,22.95,72.47,https://www.intaspharma.com
+"Zydus biologics, Ahmedabad",Zydus Lifesciences,Biosimilars and biologics,Gujarat,Ahmedabad,22.9,72.43,https://www.zyduslife.com
+"Dr. Reddy's biologics, Hyderabad",Dr. Reddy's Laboratories,Biosimilars and biologics,Telangana,Hyderabad,17.54,78.38,https://www.drreddys.com
+"Enzene, Pune",Enzene,Biosimilars and biologics,Maharashtra,Pune,18.76,73.86,https://www.enzene.com
+"Mahyco, Jalna",Mahyco,Agri-biotech seeds,Maharashtra,Jalna,19.84,75.88,https://www.mahyco.com

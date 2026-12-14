@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India Biotech Tracker</title>
+<meta name="claude:search" content="A ten-chapter interactive tracker of India's biotechnology sector. Readers explore Union and state policy timelines, a clickable map of states and facilities, a project register with target and actual dates, regulator flow charts, investment charts and a system dynamics simulator of pathways to 2047. Soft teal, lavender and sand palette with animated charts; similar to a policy dashboard or progress tracker.">
+<meta name="description" content="An interactive tracker of India's biotechnology sector: Union and state policy, industry, projects, regulation, money and possible pathways to 2047.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/vendor/d3.min.js"></script>
+<script src="config.js"></script>
+<script src="assets/model.js"></script>
+</head>
+<body>
+<header class="site-head">
+  <svg id="helix" aria-hidden="true"></svg>
+  <div class="inner">
+    <div class="brand">
+      <h1>India Biotech Tracker</h1>
+      <span class="data-pill" id="dataPill"><span class="dot"></span><span id="dataStatus">Loading data…</span></span>
+    </div>
+    <div class="tag">Policy, industry, projects, rules and money in India's bioeconomy, with a lab for exploring the road to 2047.</div>
+    <nav class="tabs" role="tablist" id="tabs"></nav>
+  </div>
+</header>
+
+<main>
+<!-- 1 OVERVIEW -->
+<section class="panel" id="overview" role="tabpanel">
+  <div class="chapter-kicker">Chapter 1 · The big picture</div>
+  <h2>How big is India's bioeconomy, and where is it heading?</h2>
+  <p class="lede">The bioeconomy covers everything India earns from biology put to work: vaccines and biosimilars, fermentation and enzymes, ethanol, animal feed, GM cotton, contract research and the data platforms that serve them. This site follows the policies that shape it, the places where it is built, the projects that governments and companies have announced, the rules that govern it and the money that pays for it. The last chapters let readers change the assumptions and see where different choices could take the sector by 2047.</p>
+  <div class="notice" id="changeNotice" style="display:none"></div>
+  <div class="grid g5 section" id="kpis"></div>
+
+  <div class="grid g-7-5 section">
+    <div class="card">
+      <h3>From $10 billion to $195 billion</h3>
+      <p class="small">Reported size of the bioeconomy, with the official goals for 2030, 2035 and 2047 shown as hollow points. Switch to a log scale to see the growth rate as the slope of the line.</p>
+      <div class="chips" id="seriesScale"><button class="chip on" data-s="lin">Normal scale</button><button class="chip" data-s="log">Log scale</button></div>
+      <div class="chart" id="chSeries"></div>
+      <div class="how">Each point links to its source when hovered. The 2022 jump partly reflects new categories that BIRAC added to its count, and about 41 per cent of the 2025 increase came the same way, so the underlying pace is closer to 10 per cent a year than the 18 per cent headline.</div>
+    </div>
+    <div class="card">
+      <h3>What the $195 billion is made of</h3>
+      <p class="small">Click a segment of the ring to open its parts.</p>
+      <div class="chart" id="chDonut"></div>
+      <div id="subList"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Two ways of reading the same number</h2>
+    <p class="intro">Official reports divide the bioeconomy's revenue by GDP. GDP, though, is value added, which is revenue minus the cost of inputs bought from others. Factory data for Indian pharmaceuticals from the Annual Survey of Industries put value added at 34.3 per cent of output. Applied across the sector, that brings the 4.8 per cent share down to roughly 1.6 to 1.7 per cent. Both numbers are useful, as long as people know which one is on the table. Drag the slider to see how the share changes with the value-added ratio.</p>
+    <div class="grid g-5-7">
+      <div class="card">
+        <label class="ctl">Value added as a share of output: <b id="vaOut">34%</b></label>
+        <input type="range" id="vaRange" min="0.2" max="0.6" step="0.01" value="0.343">
+        <div class="formula" id="vaFormula"></div>
+        <p class="small">The pharmaceutical ratio is a starting point. Research services probably carry a higher ratio and parts of the industrial segment a lower one.</p>
+      </div>
+      <div class="card"><div class="chart" id="chVA"></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>How the chapters fit together</h2>
+    <p class="intro">Policy sets the incentives, states compete to host the factories, firms decide what to build, rules decide how fast products reach the market and money decides who can afford to try. The Pathways Lab puts these pieces into one model.</p>
+    <div class="journey" id="journey"></div>
+  </div>
+  <div class="next" data-next="union"></div>
+</section>
+
+<!-- 2 UNION POLICY -->
+<section class="panel" id="union" role="tabpanel">
+  <div class="chapter-kicker">Chapter 2 · Union government</div>
+  <h2>How Union policy has built up over four decades</h2>
+  <p class="lede">Biotechnology policy in India began with a department and a set of safety rules in the 1980s. It has since grown into production incentives, shared manufacturing facilities, a ₹1 lakh crore research fund and a national roadmap for 2047. Filter the timeline by domain to follow one thread at a time. Each card says what the decision was, what changed afterwards, and links to the official source.</p>
+  <div class="card section">
+    <h3>Where policy attention has gone</h3>
+    <p class="small">Each dot is one Union decision. Rows are domains of the bioeconomy; the size of a dot reflects the money committed, where there was any. Click a dot to jump to its card.</p>
+    <div class="chart" id="chSwim"></div>
+  </div>
+  <div class="section grid g-8-4">
+    <div>
+      <div class="chips" id="domFilter"></div>
+      <div class="tl" id="timeline"></div>
+    </div>
+    <div>
+      <div class="card" style="position:sticky;top:16px">
+        <h3>Reading the timeline</h3>
+        <p class="small">Types of decision:</p>
+        <div id="typeLegend" class="legend" style="flex-direction:column;gap:8px"></div>
+        <div class="how">The list is kept in the <span class="kbd">union_policies</span> tab of the data sheet. Adding a row there adds a card here the next time the page loads.</div>
+      </div>
+    </div>
+  </div>
+  <div class="next" data-prev="overview" data-next="states"></div>
+</section>
+
+<!-- 3 STATES -->
+<section class="panel" id="states" role="tabpanel">
+  <div class="chapter-kicker">Chapter 3 · States</div>
+  <h2>States: who has a plan, and what it has produced</h2>
+  <p class="lede">Most of the bioeconomy is concentrated in a handful of states. Seven of them produced about 78 per cent of national output in 2025. Several have had biotechnology policies since 2001, and some now write separate policies for marine biotechnology, bioplastics or life sciences. This chapter lines up those policies against what each state has to show for them.</p>
+  <div class="grid g-7-5 section">
+    <div class="card">
+      <h3>State policies over time</h3>
+      <p class="small">Each bar runs from the year a policy started to the year it ended or is due to end. Hover for the main incentive; click to open the source.</p>
+      <div class="chart" id="chGantt"></div>
+    </div>
+    <div class="card">
+      <h3>Where output comes from</h3>
+      <p class="small">Bioeconomy output by region, 2025. Each square is one per cent of the national total.</p>
+      <div class="chart" id="chWaffle"></div>
+      <div class="how">East and North-east together produced 6.4 per cent of output. Five cities received 71 per cent of biotech investment in 2024 and 2025.</div>
+    </div>
+  </div>
+  <div class="section">
+    <h2>Compare states</h2>
+    <p class="intro">Pick a measure. Bars show the reported number for each state; states with no reported number are left off the chart.</p>
+    <div class="chips" id="stateMetric"></div>
+    <div class="card"><div class="chart" id="chStateBars"></div><div class="how" id="stateMetricNote"></div></div>
+  </div>
+  <div class="section">
+    <h2>State profiles</h2>
+    <p class="intro">Choose a state to see its policies, its numbers and the projects tracked there.</p>
+    <select id="stateSelect"></select>
+    <div class="grid g-5-7" style="margin-top:14px" id="stateProfile"></div>
+  </div>
+  <div class="next" data-prev="union" data-next="industry"></div>
+</section>
+
+<!-- 4 INDUSTRY & MAP -->
+<section class="panel" id="industry" role="tabpanel">
+  <div class="chapter-kicker">Chapter 4 · Industry and places</div>
+  <h2>Where the industry is, and what it makes</h2>
+  <p class="lede">The map colours each state by the measure chosen below and places the projects in the tracker, the national biofoundries and a selection of large private biomanufacturing sites. Click a state for its numbers, policies and projects; click a point for the site. India has no public census of biotech factories, so the points are a growing register and should not be read as a full count.</p>
+  <div class="grid g-8-4 section">
+    <div class="card map-wrap">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+        <div><label class="small">Colour states by </label><select id="mapMetric"></select></div>
+        <div class="legend" id="mapLegend"></div>
+      </div>
+      <div class="chips" id="mapLayers" style="margin-top:10px"></div>
+      <div id="indiaMap"></div>
+      <div class="how">Boundaries follow the official map of India. Points sit at the district or city, which is close enough to see clusters but not exact plant locations.</div>
+    </div>
+    <div class="card side" id="mapSide"><h3>Click a state or a point</h3><p class="small">Details appear here.</p></div>
+  </div>
+  <div class="section">
+    <h2>What the industry makes</h2>
+    <p class="intro">Each block is a part of the bioeconomy, sized by its 2025 output. Alcoholic beverages and animal feed together are a quarter of the total. Biosimilars, vaccines and diagnostics make up most of BioPharma, and one GM trait, Bt cotton, carries three-quarters of BioAgri.</p>
+    <div class="card"><div class="chart" id="chTree"></div></div>
+  </div>
+  <div class="grid g2 section">
+    <div class="card"><h3>Which parts grew in 2025</h3><p class="small">Segment output in 2024 and 2025, US$ billion.</p><div class="chart" id="chSlope"></div>
+      <div class="how">BioServices grew fastest, from $15.6 billion to $26 billion, partly because global capability centres and data platforms were counted for the first time.</div></div>
+    <div class="card"><h3>Ethanol: the largest biomanufacturing build-out</h3><p class="small">Distillation capacity by state, crore litres a year (2026). India has 478 distilleries and about 2,019 crore litres of capacity, close to twice what oil companies bought in 2024-25.</p><div class="chart" id="chEthanol"></div></div>
+  </div>
+  <div class="grid g3 section" id="industryFacts"></div>
+  <div class="next" data-prev="states" data-next="tracker"></div>
+</section>
+
+<!-- 5 TRACKER -->
+<section class="panel" id="tracker" role="tabpanel">
+  <div class="chapter-kicker">Chapter 5 · Project tracker</div>
+  <h2>Announced projects and where they stand</h2>
+  <p class="lede">This register follows biotech facilities announced by the Union and state governments, and private plants approved under Union schemes, from announcement to operation. For each one it records the first target date, the latest expected or actual date, the money committed and released, and the source. It is meant as a shared record of progress that anyone can check and add to.</p>
+  <div class="grid g5 section" id="trkKpis"></div>
+  <div class="card section">
+    <h3>Status of every tracked project</h3>
+    <div class="chart" id="chStatus"></div>
+  </div>
+  <div class="card section">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+      <input type="search" id="trkSearch" placeholder="Search projects, places, schemes">
+      <select id="trkDomain"></select><select id="trkStatus"></select><select id="trkState"></select>
+      <span class="small" id="trkCount"></span>
+    </div>
+    <h3 style="margin-top:18px">Timeline: first target against latest date</h3>
+    <p class="small">The hollow marker is the first target date; the filled marker is the latest expected or actual date. The line between them shows the gap in months. Projects without any published target are shown from their announcement only.</p>
+    <div class="chart" id="chGanttTrk"></div>
+    <h3 style="margin-top:18px">All projects</h3>
+    <p class="small">Click a row for the progress note and sources.</p>
+    <div class="scroll-x"><table class="t" id="trkTable"></table></div>
+  </div>
+  <div class="section">
+    <h2>Schemes and funds: money announced and money visible</h2>
+    <p class="intro">Facilities are one half of the story. The other half is the schemes that pay for them. The table sets each scheme's announced outlay beside the latest progress the government has reported.</p>
+    <div class="card"><div class="chart" id="chProg"></div><div class="scroll-x"><table class="t" id="progTable"></table></div></div>
+  </div>
+  <div class="card section">
+    <h3>How timeliness is measured</h3>
+    <p>Slippage is the gap, in months, between the first target and the latest expected or actual date: the number of days divided by 30.44, rounded to one decimal place and never below zero. Where an announcement names only a period, such as "by 2025-26", the end of that period is used. Where a project has no date of its own, the end of the scheme's original tenure is used, because that is the date by which the scheme planned to finish its work. Projects with no target at all get no slippage figure. Labels are <span class="badge" style="background:var(--sage-l)">On schedule</span> for no gap, <span class="badge" style="background:var(--sand-l)">Behind by under 6 months</span> and <span class="badge" style="background:var(--coral-l)">Behind by 6 months or more</span>. The method follows the approach of the <a href="https://fabs.pranaykotas.com/about.html" target="_blank" rel="noopener">India semiconductor facilities tracker</a>.</p>
+  </div>
+  <div class="next" data-prev="industry" data-next="regulation"></div>
+</section>
+
+<!-- 6 REGULATION -->
+<section class="panel" id="regulation" role="tabpanel">
+  <div class="chapter-kicker">Chapter 6 · Rules</div>
+  <h2>Who decides what, from the lab bench to the market</h2>
+  <p class="lede">A biotech product in India usually needs decisions from several bodies under different ministries and laws. The path for a vaccine runs through biosafety committees, the drug regulator, ethics committees and state licensing authorities. A GM crop goes through the same biosafety committees, then GEAC, then the agriculture system. Pick a domain to follow its path step by step.</p>
+  <div class="chips section" id="regDomains"></div>
+  <div class="grid g-7-5">
+    <div class="card"><h3 id="regTitle"></h3><div class="reg-flow" id="regFlow"></div></div>
+    <div>
+      <div class="card"><h3>How many ministries and departments does each domain touch?</h3><p class="small">Count of distinct ministries and departments that hold a decision in each domain's path.</p><div class="chart" id="chRegCount"></div></div>
+      <div class="card" style="margin-top:20px"><h3>Recent rule changes</h3><div id="reformList"></div></div>
+    </div>
+  </div>
+  <div class="section">
+    <h2>One way to organise the decisions</h2>
+    <p class="intro">When the requirements for a 10 per cent bioeconomy are listed by the body that has to act first, most of them sit outside the science departments. A structure that only biotechnology officials run would hold the mandate without the levers. The diagram sets out a design that follows from that finding: a council that sets direction, an office that keeps a public register of every pending action with an owner and a deadline, a single entry point for product approvals with risk tiers and decision clocks, and units for infrastructure, feedstock and markets, each led jointly with the ministry that holds most of the levers in its area. Promotion and funding stay with DBT, BIRAC and the missions, so that the bodies writing the rules are not also the ones handing out money.</p>
+    <div class="card"><div class="chart" id="chGov"></div></div>
+  </div>
+  <div class="next" data-prev="tracker" data-next="money"></div>
+</section>
+
+<!-- 7 MONEY -->
+<section class="panel" id="money" role="tabpanel">
+  <div class="chapter-kicker">Chapter 7 · Money</div>
+  <h2>How money moves through Indian biotech</h2>
+  <p class="lede">Building factories and growing a research firm need very different kinds of money. Banks and companies already finance plants, machinery and working capital. Firms that have no revenue yet, because their product is still in the lab or in trials, depend on grants and on investors willing to wait years for an exit. In India that second kind of money is scarce, and this chapter shows where the gap lies.</p>
+  <div class="grid g5 section" id="moneyKpis"></div>
+  <div class="card section">
+    <h3>The funding ladder</h3>
+    <p class="small">A firm climbs from an idea to a product. Each rung has its usual source of money. The width of each rung shows how much investors put in at that stage in 2024 and 2025 combined. Early-stage firms received $164 million, 3.6 per cent of the total.</p>
+    <div class="chart" id="chLadder"></div>
+  </div>
+  <div class="grid g3 section">
+    <div class="card"><h3>By sector</h3><div class="chart" id="chInvSector"></div></div>
+    <div class="card"><h3>By region</h3><div class="chart" id="chInvRegion"></div></div>
+    <div class="card"><h3>By city</h3><div class="chart" id="chInvCity"></div></div>
+  </div>
+  <div class="grid g-7-5 section">
+    <div class="card"><h3>DBT's budget: planned, revised and spent</h3><p class="small">₹ crore. Budget estimate (light), revised estimate (mid) and actual spending (dark), with the share of the budget estimate actually spent.</p><div class="chart" id="chDBT"></div>
+      <div class="how">Between 2020-21 and 2024-25 DBT spent, on average, about 78 per cent of what the budget first set aside. In 2023-24 the revised estimate was cut to ₹1,607 crore from ₹2,684 crore. The Pathways Lab uses this ratio as its default for how much announced public money reaches firms.</div></div>
+    <div class="card"><h3>BIRAC's programmes</h3><div id="biracList"></div></div>
+  </div>
+  <div class="section">
+    <h2>How much capital does the 2047 goal need?</h2>
+    <p class="intro">The calculation has two parts. The first is ordinary capital: plants, machinery and inventories. Factory data show that each extra rupee of pharmaceutical output has needed about 58 paise of capital. The second is risk capital for research-stage firms without revenue. Change the inputs and watch the formula fill in.</p>
+    <div class="grid g-5-7">
+      <div class="card">
+        <label class="ctl">Size of the bioeconomy in 2047 (US$ billion): <b id="capTargetOut"></b></label>
+        <input type="range" id="capTarget" min="800" max="3200" step="50" value="2490">
+        <label class="ctl">Capital needed per extra dollar of output: <b id="capRatioOut"></b></label>
+        <input type="range" id="capRatio" min="0.3" max="1.0" step="0.01" value="0.58">
+        <label class="ctl">Growth of the research-intensive part: <b id="capRgOut"></b></label>
+        <input type="range" id="capRg" min="0.08" max="0.26" step="0.005" value="0.20">
+      </div>
+      <div class="card"><div class="formula" id="capFormula1"></div><div class="formula" id="capFormula2"></div><div id="capText"></div></div>
+    </div>
+  </div>
+  <div class="next" data-prev="regulation" data-next="lab"></div>
+</section>
+
+<!-- 8 PATHWAYS LAB -->
+<section class="panel" id="lab" role="tabpanel">
+  <div class="chapter-kicker">Chapter 8 · Pathways Lab</div>
+  <h2>Pathways to 2047: change the choices, watch the future move</h2>
+  <p class="lede">The model below splits the bioeconomy into two stocks, as in a system dynamics diagram. One is the established part, which grows with the economy and with shared capacity. The other is the research-intensive part, whose growth depends on how much risk money reaches it, how long regulators take, and whether shared pilot plants and testing labs keep up. Move the controls. The diagram, charts and the written reading below all update together.</p>
+  <div class="lab section">
+    <div class="card" id="labControls"></div>
+    <div>
+      <div class="grid g4" id="labKpis"></div>
+      <div class="card" style="margin-top:16px"><h3>The system at a glance</h3><p class="small">Boxes are stocks; arrows are flows. Dots move faster when the flow is larger. Numbers show the first year of the chosen pathway; drag the year slider to see any other year.</p>
+        <label class="small">Year shown: <b id="sfYearOut">2030</b></label> <input type="range" id="sfYear" min="2025" max="2047" value="2030" style="width:260px">
+        <div class="chart" id="chSF"></div></div>
+      <div class="grid g2" style="margin-top:16px">
+        <div class="card"><h3>Share of GDP</h3><p class="small">Output as a share of GDP. The band shows where 80 per cent of 400 simulated futures end up when growth rates wobble around the chosen settings.</p><div class="chips" id="fanToggle"><button class="chip on" data-v="1">Show uncertainty band</button><button class="chip" data-v="0">Hide</button></div><div class="chart" id="chShare"></div></div>
+        <div class="card"><h3>Size in US$ billion</h3><p class="small">The chosen pathway against NITI Aayog's path ($691 billion in 2035, $2.6 trillion in 2047). Pinned pathways stay on the chart for comparison.</p><div class="presets" style="margin-bottom:6px"><button class="btn" id="pinBtn">Pin this pathway</button><button class="btn" id="clearPins">Clear pins</button></div><div class="chart" id="chSize"></div></div>
+      </div>
+      <div class="narr" style="margin-top:16px" id="labNarr"></div>
+    </div>
+  </div>
+  <div class="next" data-prev="money" data-next="method"></div>
+</section>
+
+<!-- 9 METHOD -->
+<section class="panel" id="method" role="tabpanel">
+  <div class="chapter-kicker">Chapter 9 · How it works</div>
+  <h2>How the model is built, one piece at a time</h2>
+  <p class="lede">The Pathways Lab rests on one equation for each part of the bioeconomy. This chapter builds that equation up step by step. At each step, the chart shows what the pathway to 2047 looks like with only the pieces added so far, so the effect of each piece is visible on its own.</p>
+  <div class="card section">
+    <div class="stepper" id="stepper"></div>
+    <div class="formula" id="buildFormula"></div>
+    <div class="grid g-5-7">
+      <div id="buildText"></div>
+      <div class="chart" id="chBuild"></div>
+    </div>
+  </div>
+  <div class="grid g2 section">
+    <div class="card"><h3>Why these exponents?</h3><p class="small">Each factor is raised to a power. The power sets how strongly growth responds when the factor changes. A power of 1 would mean that doubling the money doubles growth, which no study of research funding supports. A power of 0.5 means doubling the money raises growth by about 41 per cent. Drag the slider to see the curve change.</p>
+      <label class="ctl">Exponent: <b id="expOut">0.50</b></label><input type="range" id="expRange" min="0.1" max="1" step="0.05" value="0.5"><div class="chart" id="chExp"></div></div>
+    <div class="card"><h3>Starting values and their sources</h3><p class="small">Values marked "Estimate" or "Computed" are derived from the sources given; the rest are reported directly. All of them can be changed in the <span class="kbd">model_parameters</span> tab of the data sheet.</p><div class="scroll-x"><table class="t" id="paramTable"></table></div></div>
+  </div>
+  <div class="card section">
+    <h3>What the model leaves out</h3>
+    <p>The model treats the bioeconomy as two parts with smooth growth. It does not model individual firms, trade shocks, export controls or a pandemic year, and it does not separate the effect of each scheme. The coefficients that link money, regulation and infrastructure to growth are set so that the model reproduces today's growth rates; they are judgements informed by the data, not estimates from a regression, and the controls under "Advanced settings" in the lab let readers test other values. The uncertainty band reflects variation in growth rates only. The output-based share of GDP is the one used in official targets; the value-added share is shown for comparison and uses the pharmaceutical ratio for the whole sector.</p>
+  </div>
+  <div class="next" data-prev="lab" data-next="sources"></div>
+</section>
+
+<!-- 10 SOURCES & DATA -->
+<section class="panel" id="sources" role="tabpanel">
+  <div class="chapter-kicker">Chapter 10 · Sources and data</div>
+  <h2>Sources, datasets and how this site stays current</h2>
+  <div class="grid g2 section">
+    <div class="card"><h3>Where the numbers come from</h3><div id="dataState"></div>
+      <p>Every dataset on this site lives in one Google Sheet. Each time the page loads it reads the sheet, and if the sheet cannot be reached it falls back to the copy stored with the site. The pill at the top of the page says which copy is in use. Updating the site therefore means editing the sheet; no code changes are needed.</p>
+      <p class="small">Preference has been given to government documents (PIB releases, Parliament replies, Union Budget documents, regulators' notices), then industry bodies (BIRAC and ABLE), then company disclosures. A few figures come from trade publications reporting Parliament replies; those are marked in the source list.</p></div>
+    <div class="card"><h3>Datasets</h3><p class="small">Download any dataset as it is currently loaded.</p><div id="dlList"></div></div>
+  </div>
+  <div class="card section"><h3>All sources</h3><p class="small">Grouped by publisher. Each link opens the original document.</p><div id="srcList"></div></div>
+  <div class="card section"><h3>About</h3><p>Built and maintained by Arindam Goswami. Corrections and additions are welcome, with a source. Data on this site may be reused with attribution.</p></div>
+  <div class="next" data-prev="method"></div>
+</section>
+</main>
+<footer>India Biotech Tracker · Data checked at load from the project's data sheet · <span id="footStamp"></span></footer>
+<div id="tip"></div>
+<script src="assets/app.js"></script>
+<script src="assets/views.js"></script>
+<script src="assets/lab.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+key,label,value,unit,kind,basis,source_url
+B0,Bioeconomy output in 2025,195.3,US$ bn,Reported,India BioEconomy Report 2026,https://pib.gov.in/PressReleasePage.aspx?PRID=2242405
+R0,Research-intensive part of the bioeconomy in 2025,17.5,US$ bn,Estimate,"Estimate of the research-heavy firms (new biologics, research services and data platforms) built from IBER 2026 sub-segments; treat as approximate",https://www.birac.nic.in/webcontent/IBER_2026.pdf
+gdp_share_2025,Bioeconomy as share of GDP in 2025,0.048,ratio,Reported,India BioEconomy Report 2026,https://pib.gov.in/PressReleasePage.aspx?PRID=2242405
+gdp_2031,India's GDP in 2031 (IMF projection),6700,US$ bn,Reported,IMF World Economic Outlook,https://www.imf.org/en/Publications/WEO
+va_ratio,"Value added as a share of output (pharma, ASI)",0.343,ratio,Reported,"Annual Survey of Industries, NIC 21: ₹1.78 lakh crore of ₹5.19 lakh crore",https://mospi.gov.in
+capital_per_output,Capital needed per extra unit of output,0.58,ratio,Estimate,Incremental capital-output ratio for Indian pharma manufacturing from ASI data,https://mospi.gov.in
+risk_cap_2025,Biotech risk capital raised in 2025,1.58,US$ bn,Reported,India BioEconomy Report 2026,https://www.birac.nic.in/webcontent/IBER_2026.pdf
+deploy_rate,Share of DBT budget estimate actually spent (2020-21 to 2024-25 average),0.78,ratio,Computed,"Union Budget documents, DBT demand for grants",https://www.indiabudget.gov.in/doc/eb/dg90.pdf
+underlying_growth,"Underlying growth of the bioeconomy, net of new categories",0.1,ratio,Estimate,About 41 per cent of 2025's increase came from new categories,https://takshashila.org.in/content/blogs/innovation-capital-india-bioeconomy.html
