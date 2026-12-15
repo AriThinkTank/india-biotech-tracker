@@ -169,6 +169,7 @@
   <div class="chapter-kicker">Chapter 5 · Project tracker</div>
   <h2>Announced projects and where they stand</h2>
   <p class="lede">This register follows biotech facilities announced by the Union and state governments, and private plants approved under Union schemes, from announcement to operation. For each one it records the first target date, the latest expected or actual date, the money committed and released, and the source. It is meant as a shared record of progress that anyone can check and add to.</p>
+  <p class="small">Statuses and dates are recorded up to <b class="asof"></b>. Gaps for projects that are not yet operating are counted up to that date.</p>
   <div class="grid g5 section" id="trkKpis"></div>
   <div class="card section">
     <h3>Status of every tracked project</h3>
@@ -194,7 +195,7 @@
   </div>
   <div class="card section">
     <h3>How timeliness is measured</h3>
-    <p>Slippage is the gap, in months, between the first target and the latest expected or actual date: the number of days divided by 30.44, rounded to one decimal place and never below zero. Where an announcement names only a period, such as "by 2025-26", the end of that period is used. Where a project has no date of its own, the end of the scheme's original tenure is used, because that is the date by which the scheme planned to finish its work. Projects with no target at all get no slippage figure. Labels are <span class="badge" style="background:var(--sage-l)">On schedule</span> for no gap, <span class="badge" style="background:var(--sand-l)">Behind by under 6 months</span> and <span class="badge" style="background:var(--coral-l)">Behind by 6 months or more</span>. The method follows the approach of the <a href="https://fabs.pranaykotas.com/about.html" target="_blank" rel="noopener">India semiconductor facilities tracker</a>.</p>
+    <p>Slippage is the gap, in months, between the first target and the latest expected or actual date: the number of days divided by 30.44, rounded to one decimal place and never below zero. Where an announcement names only a period, such as "by 2025-26", the end of that period is used. Where a project has no date of its own, the end of the scheme's original tenure is used, because that is the date by which the scheme planned to finish its work. Where a project is not yet operating and has no newer date, the gap is counted up to the date the data were last updated, which appears at the top of every page. Projects with no target at all get no slippage figure. Labels are <span class="badge" style="background:var(--sage-l)">On schedule</span> for no gap, <span class="badge" style="background:var(--sand-l)">Behind by under 6 months</span> and <span class="badge" style="background:var(--coral-l)">Behind by 6 months or more</span>. The method follows the approach of the <a href="https://fabs.pranaykotas.com/about.html" target="_blank" rel="noopener">India semiconductor facilities tracker</a>.</p>
   </div>
   <div class="next" data-prev="industry" data-next="regulation"></div>
 </section>
@@ -312,7 +313,7 @@
   <h2>Sources, datasets and how this site stays current</h2>
   <div class="grid g2 section">
     <div class="card"><h3>Where the numbers come from</h3><div id="dataState"></div>
-      <p>Every dataset on this site lives in one Google Sheet. Each time the page loads it reads the sheet, and if the sheet cannot be reached it falls back to the copy stored with the site. The pill at the top of the page says which copy is in use. Updating the site therefore means editing the sheet; no code changes are needed.</p>
+      <p>The date at the top of every page, "Data updated to", comes from the <span class="kbd">about_data</span> tab of the sheet. It is the date up to which the data have been checked against their sources, and it changes only when the sheet is updated, whatever day the page is opened.</p><p>Every dataset on this site lives in one Google Sheet. Each time the page loads it reads the sheet, and if the sheet cannot be reached it falls back to the copy stored with the site. The pill at the top of the page says which copy is in use. Updating the site therefore means editing the sheet; no code changes are needed.</p>
       <p class="small">Preference has been given to government documents (PIB releases, Parliament replies, Union Budget documents, regulators' notices), then industry bodies (BIRAC and ABLE), then company disclosures. A few figures come from trade publications reporting Parliament replies; those are marked in the source list.</p></div>
     <div class="card"><h3>Datasets</h3><p class="small">Download any dataset as it is currently loaded.</p><div id="dlList"></div></div>
   </div>

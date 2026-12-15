@@ -30,6 +30,8 @@ Edit the Google Sheet directly, or, when you receive an updated workbook:
 
 This keeps the same sheet ID, so nothing else needs to change. No code deploy is needed. Optionally, also replace the CSV files in `/data` on GitHub now and then, so the stored fallback copy stays recent.
 
+Each time you update the data, change the date in the `about_data` tab (cell A2) to the date up to which the data have been checked. The site shows it at the top of every page as "Data updated to", and counts project delays up to that date. You can also note who updated it (B2) and what changed (C2).
+
 Rules for the sheet: keep tab names and column headers exactly as they are; write dates as `YYYY-MM-DD` in plain-text cells; write numbers without commas or units; give every row a source link.
 
 ## Files

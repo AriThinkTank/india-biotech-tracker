@@ -87,8 +87,16 @@ async function loadAll() {
   const live = Object.values(APP.from).filter(x => x === "sheet").length;
   const now = new Date();
   APP.loadedAt = now;
-  $("#dataStatus").textContent = live ? `Live data sheet · checked ${d3.timeFormat("%-d %b %Y, %H:%M")(now)}` : `Stored copy of the data · ${d3.timeFormat("%-d %b %Y")(now)}`;
-  $("#footStamp").textContent = live ? `${live} of ${res.length} datasets read from the live sheet` : "Using the copy of the data stored with the site";
+  // the date up to which the data have been updated is recorded in the sheet itself
+  const meta = (APP.data.about_data || [])[0] || {};
+  APP.meta = meta;
+  APP.asOf = parseDate(meta.data_updated_to);
+  const asOfTxt = APP.asOf ? d3.timeFormat("%-d %B %Y")(APP.asOf) : null;
+  APP.asOfTxt = asOfTxt;
+  $("#dataStatus").textContent = (asOfTxt ? `Data updated to ${asOfTxt}` : "Update date not recorded") + (live ? " · live sheet" : " · stored copy");
+  $("#dataPill").title = live ? `Read from the live data sheet at ${d3.timeFormat("%H:%M on %-d %b %Y")(now)}` : "The live sheet is not configured or could not be reached, so the copy stored with the site is in use";
+  $("#footStamp").textContent = (asOfTxt ? `Data updated to ${asOfTxt}` : "Update date not recorded") + (live ? ` · ${live} of ${res.length} datasets read from the live sheet` : " · using the copy of the data stored with the site");
+  $$(".asof").forEach(n => n.textContent = asOfTxt || "the latest update");
   // tell returning readers when the data have changed since their last visit
   try {
     const h = hash(all), prev = localStorage.getItem("bt_hash"), prevAt = localStorage.getItem("bt_at");

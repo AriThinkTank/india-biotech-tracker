@@ -123,9 +123,9 @@ VIEWS.states = function () {
   const { g, iw } = CH.frame("#chGantt", W, m.t + m.b + rowsG.length * rh, m);
   const x = d3.scaleLinear().domain([2000, 2032]).range([0, iw]);
   g.append("g").attr("class", "axis").attr("transform", `translate(0,${rowsG.length * rh})`).call(d3.axisBottom(x).ticks(8).tickFormat(d3.format("d")));
-  const now = new Date().getFullYear() + new Date().getMonth() / 12;
+  const ref = APP.asOf || new Date(); const now = ref.getFullYear() + ref.getMonth() / 12;
   g.append("line").attr("x1", x(now)).attr("x2", x(now)).attr("y1", 0).attr("y2", rowsG.length * rh).attr("stroke", COL.coral).attr("stroke-dasharray", "4 4");
-  g.append("text").attr("class", "lbl").attr("x", x(now) + 4).attr("y", -1).attr("fill", COL.coral).text("today");
+  g.append("text").attr("class", "lbl").attr("x", x(now) + 4).attr("y", -1).attr("fill", COL.coral).text(APP.asOf ? "data updated to" : "today");
   let prev = null;
   rowsG.forEach((r, i) => {
     const yy = i * rh;
@@ -294,7 +294,7 @@ function slippage(r) {
   const t = parseDate(r.original_target); if (!t) return null;
   if (r.status === "Moved out of Union scheme") return null;
   let end = parseDate(r.current_or_actual);
-  const today = new Date();
+  const today = APP.asOf || new Date();   // status is known only up to the date the data were updated
   if (!end) { if (r.status === "Operational") return null; end = today > t ? today : t; }
   return Math.max(0, Math.round((end - t) / 864e5 / 30.44 * 10) / 10);
 }
@@ -341,11 +341,11 @@ VIEWS.tracker = function () {
     // gantt
     const rh = 26, m = { t: 24, r: 30, b: 30, l: 360 }, W = 1100;
     const { g, iw } = CH.frame("#chGanttTrk", W, m.t + m.b + Math.max(1, list.length) * rh, m);
-    const today = new Date();
+    const today = APP.asOf || new Date();
     const x = d3.scaleTime().domain([new Date(2011, 6, 1), new Date(2028, 11, 31)]).range([0, iw]);
     g.append("g").attr("class", "axis").attr("transform", `translate(0,${list.length * rh})`).call(d3.axisBottom(x).ticks(d3.timeYear.every(2)));
     g.append("line").attr("x1", x(today)).attr("x2", x(today)).attr("y1", -10).attr("y2", list.length * rh).attr("stroke", COL.coral).attr("stroke-dasharray", "4 4");
-    g.append("text").attr("class", "lbl").attr("x", x(today) + 4).attr("y", -12).attr("fill", COL.coral).text("today");
+    g.append("text").attr("class", "lbl").attr("x", x(today) + 4).attr("y", -12).attr("fill", COL.coral).text(APP.asOf ? "data updated to" : "today");
     list.forEach((r, i) => {
       const yy = i * rh + rh / 2, t = parseDate(r.original_target), c = parseDate(r.current_or_actual);
       const col = STATUS_COL[r.status] || COL.slate;
@@ -513,7 +513,8 @@ VIEWS.money = function () {
 VIEWS.sources = function () {
   const cfg = window.TRACKER_CONFIG || {};
   const live = Object.entries(APP.from).filter(([, v]) => v === "sheet").length;
-  $("#dataState").innerHTML = `<p class="notice">${cfg.sheetId ? (live ? `${live} of ${Object.keys(APP.from).length} datasets came from the live Google Sheet at ${d3.timeFormat("%H:%M on %-d %b %Y")(APP.loadedAt)}.` : "A Google Sheet is configured but could not be reached, so the stored copy is in use.") : "No Google Sheet is configured yet, so the stored copy of the data is in use."}</p>`;
+  const m = APP.meta || {};
+  $("#dataState").innerHTML = `<div class="card kpi teal" style="margin-bottom:14px"><div class="v">${APP.asOfTxt || "Not recorded"}</div><div class="l">Data updated to</div><div class="s">${has(m.update_note) ? m.update_note : ""}${has(m.updated_by) ? " Updated by " + m.updated_by + "." : ""}</div></div><p class="notice">${cfg.sheetId ? (live ? `${live} of ${Object.keys(APP.from).length} datasets came from the live Google Sheet at ${d3.timeFormat("%H:%M on %-d %b %Y")(APP.loadedAt)}.` : "A Google Sheet is configured but could not be reached, so the stored copy is in use.") : "No Google Sheet is configured yet, so the stored copy of the data is in use."}</p>`;
   $("#dlList").innerHTML = Object.keys(APP.data).map(n => `<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line-2);padding:6px 0"><span>${n.replace(/_/g, " ")} <span class="small">(${APP.data[n].length} rows · ${APP.from[n] === "sheet" ? "live" : "stored"})</span></span><a href="#" data-n="${n}" class="dl">Download CSV</a></div>`).join("");
   $$(".dl").forEach(a => a.onclick = e => { e.preventDefault(); const n = a.dataset.n; const b = new Blob([APP.text[n]], { type: "text/csv" }); const u = URL.createObjectURL(b); const x = el("a", { href: u, download: n + ".csv" }); document.body.appendChild(x); x.click(); x.remove(); });
   const urls = new Map();
